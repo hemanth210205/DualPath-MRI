@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}HybridDualPathNet — Brain MRI Disease Classifier{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          Research Imaging System · PyTorch + Grad-CAM++
+        </div>
+        <h1 class="hero-heading">
+          Dual-Path Brain MRI <span>Disease Classification</span>
+        </h1>
+        <p class="hero-lead">
+          <strong>HybridDualPathNet</strong> classifies axial brain MRI scans into
+          Alzheimer's Disease, Parkinson's Disease, or Healthy Control by fusing
+          local CNN texture features from <strong>EfficientNetV2-S</strong> with
+          global contextual representations from a <strong>Swin-Tiny Transformer</strong>
+          via cross-attention.
+        </p>
+        <div class="hero-cta-row">
+          <a href="{% url 'scans:upload' %}" class="btn-accent">
+            <i class="bi bi-cloud-arrow-up"></i>
+            Upload MRI Scan
+          </a>
+          <a href="#architecture" class="btn-ghost">
+            <i class="bi bi-diagram-3"></i>
+            View Architecture
+          </a>
+        </div>
+
+        <div class="hero-meta-strip">
+          <div>
+            <div class="hero-meta-label">Test Accuracy</div>
+            <div class="hero-meta-val">98.46%</div>
+          </div>
+          <div>
+            <div class="hero-meta-label">Macro AUC-ROC</div>
+            <div class="hero-meta-val">0.9981</div>
+          </div>
+          <div>
+            <div class="hero-meta-label">Inference</div>
+            <div class="hero-meta-val">7× TTA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="viewport-frame">
+          <div class="viewport-header">
+            <span class="viewport-status">AXIAL SCAN SIMULATION</span>
+            <span>DRAG TO ROTATE</span>
+          </div>
+          <div id="brain-canvas-wrap" aria-label="Interactive 3D brain MRI axial slice visualization"></div>
+          <div class="viewport-hud-bottom">
+            <span>SLICE <strong id="mri-slice-readout">064</strong> / 128</span>
+            <span>DUAL-PATH · <strong>224×224 RGB</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What This Project Classifies -->
+<section class="section-block" id="classes">
+  <div class="container">
+    <div class="section-kicker">01 / Classification Targets</div>
+    <h2 class="section-title">What this model identifies</h2>
+    <p class="section-subtitle">
+      Every uploaded axial MRI slice is scored across three mutually exclusive diagnostic
+      research classes using calibrated probabilities averaged across 7 test-time augmentations.
+    </p>
+
+    <div class="row g-4 reveal">
+      <div class="col-md-4">
+        <div class="panel h-100">
+          <span class="class-tag class-tag--ad">CLASS 01 · AD</span>
+          <h3 class="panel-title">Alzheimer's Disease</h3>
+          <p class="panel-body">
+            Captures cortical atrophy, enlarged ventricles, and medial temporal lobe changes
+            associated with neurodegenerative decline.
+          </p>
+          <div class="metric-bar-wrap">
+            <div class="metric-bar-label">
+              <span>F1 Score</span>
+              <span>0.982</span>
+            </div>
+            <div class="metric-bar-track">
+              <div class="metric-bar-fill" style="width: 98.2%; background: var(--amber);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="panel h-100">
+          <span class="class-tag class-tag--pd">CLASS 02 · PD</span>
+          <h3 class="panel-title">Parkinson's Disease</h3>
+          <p class="panel-body">
+            Detects subtle structural and intensity variations in deep gray matter and
+            midbrain regions linked to motor pathology.
+          </p>
+          <div class="metric-bar-wrap">
+            <div class="metric-bar-label">
+              <span>F1 Score</span>
+              <span>0.998</span>
+            </div>
+            <div class="metric-bar-track">
+              <div class="metric-bar-fill" style="width: 99.8%; background: var(--steel);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="panel h-100">
+          <span class="class-tag class-tag--control">CLASS 03 · CONTROL</span>
+          <h3 class="panel-title">Healthy Control</h3>
+          <p class="panel-body">
+            Baseline structural symmetry and cortical volume representing scans without
+            Alzheimer's or Parkinson's imaging signatures.
+          </p>
+          <div class="metric-bar-wrap">
+            <div class="metric-bar-label">
+              <span>F1 Score</span>
+              <span>0.981</span>
+            </div>
+            <div class="metric-bar-track">
+              <div class="metric-bar-fill" style="width: 98.1%; background: var(--accent);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Architecture -->
+<section class="section-block" id="architecture">
+  <div class="container">
+    <div class="section-kicker">02 / Model Architecture</div>
+    <h2 class="section-title">How HybridDualPathNet works</h2>
+    <p class="section-subtitle">
+      Single-backbone classifiers either miss global brain context (CNNs) or fine-grained local
+      textures (ViTs). Running both in parallel and fusing them with cross-attention resolves that tradeoff.
+    </p>
+
+    <div class="arch-grid reveal">
+      <div class="arch-node">
+        <div class="arch-step">STAGE 01 · INPUT</div>
+        <div class="arch-name">Preprocess &amp; TTA</div>
+        <p class="arch-spec">
+          Accepts JPG/PNG axial MRI slices, normalizes pixel intensities, and generates
+          7 augmented views for robust test-time averaging.
+        </p>
+      </div>
+      <div class="arch-node">
+        <div class="arch-step">STAGE 02 · BACKBONES</div>
+        <div class="arch-name">Parallel Encoders</div>
+        <p class="arch-spec">
+          <strong>EfficientNetV2-S</strong> extracts local spatial features while
+          <strong>Swin-Tiny</strong> models long-range anatomical context.
+        </p>
+      </div>
+      <div class="arch-node arch-node--accent">
+        <div class="arch-step">STAGE 03 · FUSION</div>
+        <div class="arch-name">Cross-Attention</div>
+        <p class="arch-spec">
+          Cross-Fusion Attention aligns local and global feature vectors before passing
+          the combined representation to the classification head.
+        </p>
+      </div>
+      <div class="arch-node">
+        <div class="arch-step">STAGE 04 · EXPLAIN</div>
+        <div class="arch-name">Grad-CAM++ Map</div>
+        <p class="arch-spec">
+          Computes activation heatmaps over the convolutional encoder so you can inspect
+          the exact brain regions driving the prediction.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Technical Specs & About -->
+<section class="section-block" style="border-bottom: none;">
+  <div class="container">
+    <div class="row g-5 align-items-start reveal">
+      <div class="col-lg-6">
+        <div class="section-kicker">03 / Specifications</div>
+        <h2 class="section-title">Training &amp; evaluation summary</h2>
+        <p class="text-muted mb-4">
+          Trained with Focal Loss, Label Smoothing, and a OneCycle learning-rate scheduler
+          to handle class balance and improve probability calibration.
+        </p>
+        <table class="spec-table">
+          <tr>
+            <th>Local Encoder</th>
+            <td>EfficientNetV2-S (timm)</td>
+          </tr>
+          <tr>
+            <th>Global Encoder</th>
+            <td>Swin-Tiny Transformer (timm)</td>
+          </tr>
+          <tr>
+            <th>Loss Function</th>
+            <td>Focal Loss + Label Smoothing</td>
+          </tr>
+          <tr>
+            <th>Scheduler</th>
+            <td>OneCycleLR</td>
+          </tr>
+          <tr>
+            <th>Explainability</th>
+            <td>Grad-CAM++ (pytorch-grad-cam)</td>
+          </tr>
+          <tr>
+            <th>Runtime</th>
+            <td>PyTorch CPU · Django 5 · No Login Required</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="section-kicker">04 / Test Locally</div>
+        <h2 class="section-title">Try a scan directly</h2>
+        <div class="panel mb-3">
+          <div class="panel-index">DIRECT INFERENCE · NO ACCOUNT NEEDED</div>
+          <p class="panel-body mb-4">
+            Upload any single axial brain MRI slice (<code>.jpg</code>, <code>.jpeg</code>, or
+            <code>.png</code>, up to 10 MB). Inference runs locally on CPU with 7-pass TTA and
+            returns class probabilities alongside the Grad-CAM++ overlay.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'scans:upload' %}" class="btn-accent">
+              <i class="bi bi-cloud-arrow-up"></i>
+              Upload MRI Scan
+            </a>
+            <a href="{% url 'scans:history' %}" class="btn-ghost">
+              <i class="bi bi-clock-history"></i>
+              Recent Scans
+            </a>
+          </div>
+        </div>
+        <div class="disclaimer-banner">
+          <strong style="color: var(--amber);">Research disclaimer:</strong>
+          HybridDualPathNet is an academic research and educational project developed as a B.Tech ECE
+          major project at IIIT Surat. It is not a certified medical device and must not be used for
+          clinical diagnosis.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'vendor/three.min.js' %}"></script>
+<script src="{% static 'js/brain3d.js' %}"></script>
+{% endblock %}

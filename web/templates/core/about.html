@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% block title %}Author | HybridDualPathNet{% endblock %}
+
+{% block content %}
+<div class="container py-4 py-lg-5">
+  <!-- Disclaimer Banner -->
+  <div class="auth-notice mb-4">
+    <span class="auth-notice-pill"><i class="bi bi-activity me-1"></i>RESEARCH AID</span>
+    <span>This tool is for research and educational assistance only and does not replace clinical diagnosis. Always consult a qualified medical professional.</span>
+  </div>
+
+  <!-- Top Profile Header Card -->
+  <div class="auth-banner mb-4">
+    <div class="auth-banner-left">
+      <div class="auth-avatar">{{ AUTHOR.initials }}</div>
+      <div>
+        <div class="auth-eyebrow">DESIGNED &amp; DEVELOPED BY</div>
+        <h1 class="auth-name">{{ AUTHOR.name }}</h1>
+        <p class="auth-sub mb-2">{{ AUTHOR.degree }} graduate · IIIT Surat</p>
+        <span class="auth-role-pill"><i class="bi bi-check-circle me-1"></i>{{ AUTHOR.role }}</span>
+      </div>
+    </div>
+
+    <div class="auth-banner-actions">
+      <a href="mailto:{{ AUTHOR.email }}" class="btn-accent">
+        <i class="bi bi-envelope"></i> Email me
+      </a>
+      <a href="tel:{{ AUTHOR.phone|cut:' ' }}" class="btn-ghost">
+        <i class="bi bi-telephone"></i> Call
+      </a>
+      <a href="{{ AUTHOR.linkedin }}" target="_blank" rel="noopener" class="btn-ghost">
+        <i class="bi bi-linkedin"></i> LinkedIn
+      </a>
+      <a href="{{ AUTHOR.github }}" target="_blank" rel="noopener" class="btn-ghost">
+        <i class="bi bi-github"></i> GitHub
+      </a>
+    </div>
+  </div>
+
+  <!-- Main Two-Column Row -->
+  <div class="row g-4 mb-4">
+    <!-- Left Card: Profile & Contributions -->
+    <div class="col-lg-7">
+      <div class="auth-card h-100">
+        <div class="auth-section-eyebrow">PROFILE</div>
+        <h2 class="auth-card-title mb-3">About me</h2>
+        <p class="auth-bio">
+          I'm an AI Engineer focused on moving machine learning and large language models from
+          prototype notebooks into resilient, observable production systems. My work centres on
+          retrieval-augmented generation (RAG), multi-agent workflows and low-latency inference pipelines.
+        </p>
+        <p class="auth-bio mb-4">
+          HybridDualPathNet applies that same discipline to neuroimaging: a dual-path
+          EfficientNetV2-S and Swin-Tiny model with Grad-CAM++ explainability, wrapped in a
+          clean workflow for direct MRI classification.
+        </p>
+
+        <div class="auth-section-eyebrow mt-4 pt-3" style="border-top: 1px solid var(--border);">WHAT I BUILT</div>
+        <h3 class="auth-card-title mb-3">Contributions to HybridDualPathNet</h3>
+
+        <div class="auth-contrib-list">
+          <div class="auth-contrib-item">
+            <div class="auth-contrib-icon"><i class="bi bi-cpu"></i></div>
+            <div>
+              <div class="auth-contrib-title">Deep learning pipeline</div>
+              <div class="auth-contrib-desc">Dual-path EfficientNetV2-S + Swin-Tiny fusion with cross-attention and 7-pass TTA.</div>
+            </div>
+          </div>
+
+          <div class="auth-contrib-item">
+            <div class="auth-contrib-icon"><i class="bi bi-eye"></i></div>
+            <div>
+              <div class="auth-contrib-title">Explainability</div>
+              <div class="auth-contrib-desc">Grad-CAM++ heatmaps so you can see which brain regions drove each prediction.</div>
+            </div>
+          </div>
+
+          <div class="auth-contrib-item">
+            <div class="auth-contrib-icon"><i class="bi bi-clipboard2-pulse"></i></div>
+            <div>
+              <div class="auth-contrib-title">Interactive web workflow</div>
+              <div class="auth-contrib-desc">Login-free MRI upload, calibrated probability charts, scan history, and Three.js visualization.</div>
+            </div>
+          </div>
+
+          <div class="auth-contrib-item">
+            <div class="auth-contrib-icon"><i class="bi bi-github"></i></div>
+            <div>
+              <div class="auth-contrib-title">
+                Companion project —
+                <a href="{{ AUTHOR.anemiscan_repo }}" target="_blank" rel="noopener">Anemi-Scan <i class="bi bi-arrow-up-right"></i></a>
+              </div>
+              <div class="auth-contrib-desc">EfficientNet-B3 anemia screening model with Grad-CAM explainability and Flask deployment.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Card: Contact Details & Education -->
+    <div class="col-lg-5">
+      <div class="auth-card h-100 d-flex flex-column">
+        <div class="auth-section-eyebrow">GET IN TOUCH</div>
+        <h2 class="auth-card-title mb-3">Contact details</h2>
+
+        <div class="auth-contact-list mb-4">
+          <a href="tel:{{ AUTHOR.phone|cut:' ' }}" class="auth-contact-row">
+            <div class="auth-contact-icon"><i class="bi bi-telephone"></i></div>
+            <div class="auth-contact-text">
+              <span class="auth-contact-label">Phone</span>
+              <span class="auth-contact-val">{{ AUTHOR.phone }}</span>
+            </div>
+            <i class="bi bi-arrow-up-right auth-contact-arrow"></i>
+          </a>
+
+          <a href="mailto:{{ AUTHOR.email }}" class="auth-contact-row">
+            <div class="auth-contact-icon"><i class="bi bi-envelope"></i></div>
+            <div class="auth-contact-text">
+              <span class="auth-contact-label">Email</span>
+              <span class="auth-contact-val">{{ AUTHOR.email }}</span>
+            </div>
+            <i class="bi bi-arrow-up-right auth-contact-arrow"></i>
+          </a>
+
+          <a href="{{ AUTHOR.linkedin }}" target="_blank" rel="noopener" class="auth-contact-row">
+            <div class="auth-contact-icon"><i class="bi bi-linkedin"></i></div>
+            <div class="auth-contact-text">
+              <span class="auth-contact-label">LinkedIn</span>
+              <span class="auth-contact-val">linkedin.com/in/hemanth131104</span>
+            </div>
+            <i class="bi bi-arrow-up-right auth-contact-arrow"></i>
+          </a>
+
+          <a href="{{ AUTHOR.github }}" target="_blank" rel="noopener" class="auth-contact-row">
+            <div class="auth-contact-icon"><i class="bi bi-github"></i></div>
+            <div class="auth-contact-text">
+              <span class="auth-contact-label">GitHub</span>
+              <span class="auth-contact-val">github.com/hemanth210205</span>
+            </div>
+            <i class="bi bi-arrow-up-right auth-contact-arrow"></i>
+          </a>
+        </div>
+
+        <div class="auth-edu-footer mt-auto">
+          <i class="bi bi-mortarboard auth-edu-icon"></i>
+          <div>
+            <div class="auth-edu-college">{{ AUTHOR.college }}</div>
+            <div class="auth-edu-meta">{{ AUTHOR.degree }} · {{ AUTHOR.degree_status }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Card: Toolkit -->
+  <div class="auth-card">
+    <div class="auth-section-eyebrow">TOOLKIT</div>
+    <h2 class="auth-card-title mb-3">Tech stack used in this project</h2>
+    <div class="auth-toolkit-grid">
+      <div class="auth-tool-chip"><i class="bi bi-cpu"></i> PyTorch</div>
+      <div class="auth-tool-chip"><i class="bi bi-grid-3x3-gap"></i> EfficientNetV2-S</div>
+      <div class="auth-tool-chip"><i class="bi bi-bounding-box"></i> Swin-Tiny</div>
+      <div class="auth-tool-chip"><i class="bi bi-layers"></i> Cross-Attention</div>
+      <div class="auth-tool-chip"><i class="bi bi-eye"></i> Grad-CAM++</div>
+      <div class="auth-tool-chip"><i class="bi bi-image"></i> Albumentations</div>
+      <div class="auth-tool-chip"><i class="bi bi-hdd-stack"></i> Django 5</div>
+      <div class="auth-tool-chip"><i class="bi bi-box"></i> Three.js</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

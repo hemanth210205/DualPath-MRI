@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Guide — HybridDualPathNet{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="mb-5">
+    <div class="section-kicker">Usage Guide</div>
+    <h1 class="section-title">How to run a scan</h1>
+    <p class="text-muted" style="max-width: 60ch;">
+      No account or login is required. Follow these steps to classify a brain MRI slice
+      and inspect the Grad-CAM++ explanation heatmap.
+    </p>
+  </div>
+
+  <div class="row g-4 mb-5">
+    <div class="col-md-6 col-lg-3">
+      <div class="panel h-100">
+        <div class="panel-index">STEP 01</div>
+        <h3 class="panel-title">Prepare Image</h3>
+        <p class="panel-body">
+          Choose a single axial brain MRI slice in <strong>JPG, JPEG, or PNG</strong> format
+          (maximum 10 MB). Avoid collages or screenshots.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="panel h-100">
+        <div class="panel-index">STEP 02</div>
+        <h3 class="panel-title">Upload Directly</h3>
+        <p class="panel-body">
+          Open the <a href="{% url 'scans:upload' %}">Upload page</a>, drag and drop your scan,
+          preview it, and click <strong>Analyze Scan</strong>.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="panel h-100">
+        <div class="panel-index">STEP 03</div>
+        <h3 class="panel-title">Wait for TTA</h3>
+        <p class="panel-body">
+          The backend runs <strong>7-pass Test-Time Augmentation</strong> and computes a
+          <strong>Grad-CAM++</strong> heatmap. On CPU this takes roughly 30–120 seconds.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <div class="panel h-100">
+        <div class="panel-index">STEP 04</div>
+        <h3 class="panel-title">Inspect Result</h3>
+        <p class="panel-body">
+          Review the predicted class (AD / PD / Control), probability breakdown, and heatmap
+          overlay. Past runs remain in <a href="{% url 'scans:history' %}">History</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="disclaimer-banner mb-4">
+    <strong style="color: var(--amber);">Note:</strong>
+    For research and educational use only — not a medical device and not intended for clinical diagnosis.
+  </div>
+
+  <a href="{% url 'scans:upload' %}" class="btn-accent">
+    <i class="bi bi-cloud-arrow-up"></i>
+    Upload MRI Scan
+  </a>
+</div>
+{% endblock %}

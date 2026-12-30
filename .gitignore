@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Node (in case used locally)
+node_modules/
+
+# Django (web app)
+.env
+.env.*
+!.env.example
+*.log
+db.sqlite3
+*.sqlite3
+local_settings.py
+media/
+web/media/
+staticfiles/
+web/staticfiles/
+web/.env
+web/.venv/
+
+# Model weights (hosted on Google Drive — too large for GitHub)
+weights/
+web/weights/
+*.pth
+*.pt
+*.safetensors
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Celery
+celerybeat-schedule
+celerybeat.pid

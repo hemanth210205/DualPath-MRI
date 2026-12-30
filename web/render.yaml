@@ -1,0 +1,2 @@
+# Render Blueprint lives at the repository root: ../render.yaml
+# Connect GitHub repo → New Blueprint → Render reads render.yaml from repo root (rootDir: web).
